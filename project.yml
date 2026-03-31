@@ -1,0 +1,52 @@
+name: Aria
+options:
+  bundleIdPrefix: com.dylanthomas
+  deploymentTarget:
+    iOS: "18.0"
+configs:
+  Debug: debug
+  Release: release
+settings:
+  base:
+    SWIFT_VERSION: 6.0
+    IPHONEOS_DEPLOYMENT_TARGET: 18.0
+targets:
+  Aria:
+    type: application
+    platform: iOS
+    deploymentTarget: "18.0"
+    sources:
+      - path: Aria
+        excludes:
+          - Resources/**
+    resources:
+      - path: Aria/Resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.dylanthomas.aria
+        PRODUCT_NAME: Aria
+        DEFINES_MODULE: YES
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: ARIA
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIStatusBarStyle: UIStatusBarStyleDarkContent
+        CODE_SIGN_STYLE: Automatic
+        CURRENT_PROJECT_VERSION: 1
+        MARKETING_VERSION: 0.1.0
+    scheme:
+      testTargets:
+        - AriaTests
+  AriaTests:
+    type: bundle.unit-test
+    platform: iOS
+    deploymentTarget: "18.0"
+    sources:
+      - path: AriaTests
+    dependencies:
+      - target: Aria
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.dylanthomas.ariaTests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: Aria

@@ -1,0 +1,571 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		06E7CE19374A252410C291B3 /* AriaApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D849B1EDE88BBACF4C9258B /* AriaApp.swift */; };
+		14BB003E41AE8E8D2FCA13B3 /* CorrectionFlowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A32489BE844472664622C697 /* CorrectionFlowView.swift */; };
+		267925DA5BFE058E0D10C9E3 /* AriaTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD7958285A7E3339B79AE286 /* AriaTheme.swift */; };
+		277C64278697BC591F3B670E /* LearningJournalStats.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21512BD8CC950CD71F65D227 /* LearningJournalStats.swift */; };
+		3148FEC362D79E22E57319D7 /* ConversationScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6428ED6888CEAF015AEEA5D /* ConversationScreen.swift */; };
+		35478B698662CEC4265F91DC /* ChatResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6B52F4A36C2CA2F6C19A70A /* ChatResponse.swift */; };
+		3B4FF589A2E9E8BBBEA0E120 /* AriaAppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65A9300ECADC57F2AAE6051C /* AriaAppModel.swift */; };
+		3FEA55C0D3BA4553C9D7C8CA /* AppSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD5BC654867BD004DB3F5878 /* AppSection.swift */; };
+		45E9A65E8F2352FB297747B3 /* MemoryFact.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4386F3CDB9044B5A26049BA2 /* MemoryFact.swift */; };
+		6630054795A953E7E570CFAA /* MockConversationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7924ECE22CDA9ABCF30D986D /* MockConversationService.swift */; };
+		67FD2D87F6F9B54F9D7720C6 /* LearningJournalScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1322C04764E6FD923BAAE1A /* LearningJournalScreen.swift */; };
+		8D16F650EA13CD6C24D5DA88 /* AriaStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = D84449904A4A34274CF717AA /* AriaStatus.swift */; };
+		8FE390A214BBF38B0E82F3F6 /* ConversationRenderModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44DAC019585460152369348C /* ConversationRenderModels.swift */; };
+		951B411DF5438AB31E42F3BB /* ReviewScheduler.swift in Sources */ = {isa = PBXBuildFile; fileRef = BFD2F400F8AA1AEF61C024B9 /* ReviewScheduler.swift */; };
+		A6C1160B9919D488193A01AF /* AnnotatedReplyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBBA7DE8FB0948A1D93B370B /* AnnotatedReplyView.swift */; };
+		C2A526EF5638E6A45BC1E09A /* ParticlePortraitView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94FD4EFA260A65C45A4F2695 /* ParticlePortraitView.swift */; };
+		CA975B4E3FF9C8E449D02CD5 /* ConversationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1147441682C3E2AA858E45A8 /* ConversationService.swift */; };
+		CAEC5A11C72E2BDC76E8ACAB /* EnglishCorrection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FC50BC801ED555EF3CFFD87 /* EnglishCorrection.swift */; };
+		DCDF90AC9FB07C6529D91059 /* MemoryArchiveScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF0C1D3943B5880C3E995E98 /* MemoryArchiveScreen.swift */; };
+		EB0EEFCAAC3C5F555D78C15C /* ReviewSchedulerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FD64860DE27E55D8A745837 /* ReviewSchedulerTests.swift */; };
+		EEA7BE67FF2A278B34ABFF92 /* VocabularyEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE876476D62802303BFFDDA6 /* VocabularyEntry.swift */; };
+		FCE3AAF0E76DE91D0627B398 /* RootShellView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAF7512E106F03A10D95509C /* RootShellView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		10A5AD8DA720999943061DC0 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 84880BA6D29A6239877AD004 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = CAE722123C010788DE868C61;
+			remoteInfo = Aria;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		0FC50BC801ED555EF3CFFD87 /* EnglishCorrection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EnglishCorrection.swift; sourceTree = "<group>"; };
+		0FD64860DE27E55D8A745837 /* ReviewSchedulerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReviewSchedulerTests.swift; sourceTree = "<group>"; };
+		1147441682C3E2AA858E45A8 /* ConversationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConversationService.swift; sourceTree = "<group>"; };
+		21512BD8CC950CD71F65D227 /* LearningJournalStats.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LearningJournalStats.swift; sourceTree = "<group>"; };
+		4386F3CDB9044B5A26049BA2 /* MemoryFact.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MemoryFact.swift; sourceTree = "<group>"; };
+		44DAC019585460152369348C /* ConversationRenderModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConversationRenderModels.swift; sourceTree = "<group>"; };
+		65A9300ECADC57F2AAE6051C /* AriaAppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AriaAppModel.swift; sourceTree = "<group>"; };
+		6D849B1EDE88BBACF4C9258B /* AriaApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AriaApp.swift; sourceTree = "<group>"; };
+		7924ECE22CDA9ABCF30D986D /* MockConversationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockConversationService.swift; sourceTree = "<group>"; };
+		94FD4EFA260A65C45A4F2695 /* ParticlePortraitView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ParticlePortraitView.swift; sourceTree = "<group>"; };
+		9CDBDEE37C7A98EB3ADD86AE /* Aria.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Aria.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A32489BE844472664622C697 /* CorrectionFlowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CorrectionFlowView.swift; sourceTree = "<group>"; };
+		A6428ED6888CEAF015AEEA5D /* ConversationScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConversationScreen.swift; sourceTree = "<group>"; };
+		AAF7512E106F03A10D95509C /* RootShellView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootShellView.swift; sourceTree = "<group>"; };
+		B1322C04764E6FD923BAAE1A /* LearningJournalScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LearningJournalScreen.swift; sourceTree = "<group>"; };
+		B3A5933B598D6C709A54A600 /* AriaTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = AriaTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		BD7958285A7E3339B79AE286 /* AriaTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AriaTheme.swift; sourceTree = "<group>"; };
+		BF0C1D3943B5880C3E995E98 /* MemoryArchiveScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MemoryArchiveScreen.swift; sourceTree = "<group>"; };
+		BFD2F400F8AA1AEF61C024B9 /* ReviewScheduler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReviewScheduler.swift; sourceTree = "<group>"; };
+		C6B52F4A36C2CA2F6C19A70A /* ChatResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatResponse.swift; sourceTree = "<group>"; };
+		D84449904A4A34274CF717AA /* AriaStatus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AriaStatus.swift; sourceTree = "<group>"; };
+		DBBA7DE8FB0948A1D93B370B /* AnnotatedReplyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnnotatedReplyView.swift; sourceTree = "<group>"; };
+		FD5BC654867BD004DB3F5878 /* AppSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSection.swift; sourceTree = "<group>"; };
+		FE876476D62802303BFFDDA6 /* VocabularyEntry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VocabularyEntry.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		158A3E3E3E00C1423DA326C2 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				6D849B1EDE88BBACF4C9258B /* AriaApp.swift */,
+				65A9300ECADC57F2AAE6051C /* AriaAppModel.swift */,
+				AAF7512E106F03A10D95509C /* RootShellView.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		1D550B3E90BF8E443F87FB91 /* Aria */ = {
+			isa = PBXGroup;
+			children = (
+				158A3E3E3E00C1423DA326C2 /* App */,
+				FF47997F6E778327A7758063 /* DesignSystem */,
+				5B612E3240C0071C7CFD80DE /* Features */,
+				30DBEDEA1E0F0308DD251AE4 /* Shared */,
+			);
+			path = Aria;
+			sourceTree = "<group>";
+		};
+		2B8BFC05C6B9A31A6AC9E9DA /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				9CDBDEE37C7A98EB3ADD86AE /* Aria.app */,
+				B3A5933B598D6C709A54A600 /* AriaTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		30DBEDEA1E0F0308DD251AE4 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				9A1241980DA601FB88A2312B /* Components */,
+				91EAB403073FB9F2A2D4ED05 /* Models */,
+				FEF6DC343D453AC1EDA3C321 /* Services */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		3249081FCD149F81A50A1C37 /* Memory */ = {
+			isa = PBXGroup;
+			children = (
+				BF0C1D3943B5880C3E995E98 /* MemoryArchiveScreen.swift */,
+			);
+			path = Memory;
+			sourceTree = "<group>";
+		};
+		5B612E3240C0071C7CFD80DE /* Features */ = {
+			isa = PBXGroup;
+			children = (
+				9E79B58C5A0FAAA8DC9F33EA /* Conversation */,
+				FA222E604F0B7DFCA4915AA8 /* Journal */,
+				3249081FCD149F81A50A1C37 /* Memory */,
+			);
+			path = Features;
+			sourceTree = "<group>";
+		};
+		91EAB403073FB9F2A2D4ED05 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				FD5BC654867BD004DB3F5878 /* AppSection.swift */,
+				D84449904A4A34274CF717AA /* AriaStatus.swift */,
+				C6B52F4A36C2CA2F6C19A70A /* ChatResponse.swift */,
+				0FC50BC801ED555EF3CFFD87 /* EnglishCorrection.swift */,
+				21512BD8CC950CD71F65D227 /* LearningJournalStats.swift */,
+				4386F3CDB9044B5A26049BA2 /* MemoryFact.swift */,
+				FE876476D62802303BFFDDA6 /* VocabularyEntry.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		9A1241980DA601FB88A2312B /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				DBBA7DE8FB0948A1D93B370B /* AnnotatedReplyView.swift */,
+				A32489BE844472664622C697 /* CorrectionFlowView.swift */,
+				94FD4EFA260A65C45A4F2695 /* ParticlePortraitView.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		9E79B58C5A0FAAA8DC9F33EA /* Conversation */ = {
+			isa = PBXGroup;
+			children = (
+				44DAC019585460152369348C /* ConversationRenderModels.swift */,
+				A6428ED6888CEAF015AEEA5D /* ConversationScreen.swift */,
+			);
+			path = Conversation;
+			sourceTree = "<group>";
+		};
+		A8A1ABB386043F85335C45DF = {
+			isa = PBXGroup;
+			children = (
+				1D550B3E90BF8E443F87FB91 /* Aria */,
+				C2A29C36FAC4611D0EF23D4A /* AriaTests */,
+				2B8BFC05C6B9A31A6AC9E9DA /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		C2A29C36FAC4611D0EF23D4A /* AriaTests */ = {
+			isa = PBXGroup;
+			children = (
+				0FD64860DE27E55D8A745837 /* ReviewSchedulerTests.swift */,
+			);
+			path = AriaTests;
+			sourceTree = "<group>";
+		};
+		FA222E604F0B7DFCA4915AA8 /* Journal */ = {
+			isa = PBXGroup;
+			children = (
+				B1322C04764E6FD923BAAE1A /* LearningJournalScreen.swift */,
+			);
+			path = Journal;
+			sourceTree = "<group>";
+		};
+		FEF6DC343D453AC1EDA3C321 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				1147441682C3E2AA858E45A8 /* ConversationService.swift */,
+				7924ECE22CDA9ABCF30D986D /* MockConversationService.swift */,
+				BFD2F400F8AA1AEF61C024B9 /* ReviewScheduler.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		FF47997F6E778327A7758063 /* DesignSystem */ = {
+			isa = PBXGroup;
+			children = (
+				BD7958285A7E3339B79AE286 /* AriaTheme.swift */,
+			);
+			path = DesignSystem;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		75F76BCF81012C5551B22C7D /* AriaTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 993EAB0A84693DFD02C0A403 /* Build configuration list for PBXNativeTarget "AriaTests" */;
+			buildPhases = (
+				892EDAEE05206DD688D58B4C /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				4F77C5DF2796CD1EA7B46437 /* PBXTargetDependency */,
+			);
+			name = AriaTests;
+			packageProductDependencies = (
+			);
+			productName = AriaTests;
+			productReference = B3A5933B598D6C709A54A600 /* AriaTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		CAE722123C010788DE868C61 /* Aria */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CF155AEA52373DE160837B33 /* Build configuration list for PBXNativeTarget "Aria" */;
+			buildPhases = (
+				E2B3D21FB25021625C927281 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Aria;
+			packageProductDependencies = (
+			);
+			productName = Aria;
+			productReference = 9CDBDEE37C7A98EB3ADD86AE /* Aria.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		84880BA6D29A6239877AD004 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					75F76BCF81012C5551B22C7D = {
+						TestTargetID = CAE722123C010788DE868C61;
+					};
+					CAE722123C010788DE868C61 = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 7EBA1A629C0F68ED2E47746C /* Build configuration list for PBXProject "Aria" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = A8A1ABB386043F85335C45DF;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				CAE722123C010788DE868C61 /* Aria */,
+				75F76BCF81012C5551B22C7D /* AriaTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		892EDAEE05206DD688D58B4C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				EB0EEFCAAC3C5F555D78C15C /* ReviewSchedulerTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E2B3D21FB25021625C927281 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A6C1160B9919D488193A01AF /* AnnotatedReplyView.swift in Sources */,
+				3FEA55C0D3BA4553C9D7C8CA /* AppSection.swift in Sources */,
+				06E7CE19374A252410C291B3 /* AriaApp.swift in Sources */,
+				3B4FF589A2E9E8BBBEA0E120 /* AriaAppModel.swift in Sources */,
+				8D16F650EA13CD6C24D5DA88 /* AriaStatus.swift in Sources */,
+				267925DA5BFE058E0D10C9E3 /* AriaTheme.swift in Sources */,
+				35478B698662CEC4265F91DC /* ChatResponse.swift in Sources */,
+				8FE390A214BBF38B0E82F3F6 /* ConversationRenderModels.swift in Sources */,
+				3148FEC362D79E22E57319D7 /* ConversationScreen.swift in Sources */,
+				CA975B4E3FF9C8E449D02CD5 /* ConversationService.swift in Sources */,
+				14BB003E41AE8E8D2FCA13B3 /* CorrectionFlowView.swift in Sources */,
+				CAEC5A11C72E2BDC76E8ACAB /* EnglishCorrection.swift in Sources */,
+				67FD2D87F6F9B54F9D7720C6 /* LearningJournalScreen.swift in Sources */,
+				277C64278697BC591F3B670E /* LearningJournalStats.swift in Sources */,
+				DCDF90AC9FB07C6529D91059 /* MemoryArchiveScreen.swift in Sources */,
+				45E9A65E8F2352FB297747B3 /* MemoryFact.swift in Sources */,
+				6630054795A953E7E570CFAA /* MockConversationService.swift in Sources */,
+				C2A526EF5638E6A45BC1E09A /* ParticlePortraitView.swift in Sources */,
+				951B411DF5438AB31E42F3BB /* ReviewScheduler.swift in Sources */,
+				FCE3AAF0E76DE91D0627B398 /* RootShellView.swift in Sources */,
+				EEA7BE67FF2A278B34ABFF92 /* VocabularyEntry.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		4F77C5DF2796CD1EA7B46437 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = CAE722123C010788DE868C61 /* Aria */;
+			targetProxy = 10A5AD8DA720999943061DC0 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		17D4A0F59942549B2792C18B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		5F53E19A80E46FC4C88BB16E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = ARIA;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIStatusBarStyle = UIStatusBarStyleDarkContent;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.dylanthomas.aria;
+				PRODUCT_NAME = Aria;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		5F832A146A26112711FC2162 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = ARIA;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIStatusBarStyle = UIStatusBarStyleDarkContent;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.dylanthomas.aria;
+				PRODUCT_NAME = Aria;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		8A8183C2F72F4E37524224C2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.dylanthomas.ariaTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Aria.app/Aria";
+				TEST_TARGET_NAME = Aria;
+			};
+			name = Release;
+		};
+		8F2D8A7B72C720C6CC8F1256 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.dylanthomas.ariaTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Aria.app/Aria";
+				TEST_TARGET_NAME = Aria;
+			};
+			name = Debug;
+		};
+		92A3232B93B8E97993CCEBB9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		7EBA1A629C0F68ED2E47746C /* Build configuration list for PBXProject "Aria" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				17D4A0F59942549B2792C18B /* Debug */,
+				92A3232B93B8E97993CCEBB9 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		993EAB0A84693DFD02C0A403 /* Build configuration list for PBXNativeTarget "AriaTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8F2D8A7B72C720C6CC8F1256 /* Debug */,
+				8A8183C2F72F4E37524224C2 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		CF155AEA52373DE160837B33 /* Build configuration list for PBXNativeTarget "Aria" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5F832A146A26112711FC2162 /* Debug */,
+				5F53E19A80E46FC4C88BB16E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 84880BA6D29A6239877AD004 /* Project object */;
+}
