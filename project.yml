@@ -19,8 +19,8 @@ targets:
       - path: Aria
         excludes:
           - Resources/**
-    resources:
-      - path: Aria/Resources
+      - path: Aria/Resources/Assets.xcassets
+        buildPhase: resources
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.dylanthomas.aria

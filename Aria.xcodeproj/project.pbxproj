@@ -18,6 +18,7 @@
 		45E9A65E8F2352FB297747B3 /* MemoryFact.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4386F3CDB9044B5A26049BA2 /* MemoryFact.swift */; };
 		6630054795A953E7E570CFAA /* MockConversationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7924ECE22CDA9ABCF30D986D /* MockConversationService.swift */; };
 		67FD2D87F6F9B54F9D7720C6 /* LearningJournalScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1322C04764E6FD923BAAE1A /* LearningJournalScreen.swift */; };
+		730266DAF59351214726BCE1 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 4A9947B0677885CEFC6B1A99 /* Assets.xcassets */; };
 		8D16F650EA13CD6C24D5DA88 /* AriaStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = D84449904A4A34274CF717AA /* AriaStatus.swift */; };
 		8FE390A214BBF38B0E82F3F6 /* ConversationRenderModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44DAC019585460152369348C /* ConversationRenderModels.swift */; };
 		951B411DF5438AB31E42F3BB /* ReviewScheduler.swift in Sources */ = {isa = PBXBuildFile; fileRef = BFD2F400F8AA1AEF61C024B9 /* ReviewScheduler.swift */; };
@@ -48,6 +49,7 @@
 		21512BD8CC950CD71F65D227 /* LearningJournalStats.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LearningJournalStats.swift; sourceTree = "<group>"; };
 		4386F3CDB9044B5A26049BA2 /* MemoryFact.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MemoryFact.swift; sourceTree = "<group>"; };
 		44DAC019585460152369348C /* ConversationRenderModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConversationRenderModels.swift; sourceTree = "<group>"; };
+		4A9947B0677885CEFC6B1A99 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		65A9300ECADC57F2AAE6051C /* AriaAppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AriaAppModel.swift; sourceTree = "<group>"; };
 		6D849B1EDE88BBACF4C9258B /* AriaApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AriaApp.swift; sourceTree = "<group>"; };
 		7924ECE22CDA9ABCF30D986D /* MockConversationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockConversationService.swift; sourceTree = "<group>"; };
@@ -109,6 +111,15 @@
 			path = Shared;
 			sourceTree = "<group>";
 		};
+		31EA5C1E8023BE0539B432A0 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				4A9947B0677885CEFC6B1A99 /* Assets.xcassets */,
+			);
+			name = Resources;
+			path = Aria/Resources;
+			sourceTree = "<group>";
+		};
 		3249081FCD149F81A50A1C37 /* Memory */ = {
 			isa = PBXGroup;
 			children = (
@@ -165,6 +176,7 @@
 			children = (
 				1D550B3E90BF8E443F87FB91 /* Aria */,
 				C2A29C36FAC4611D0EF23D4A /* AriaTests */,
+				31EA5C1E8023BE0539B432A0 /* Resources */,
 				2B8BFC05C6B9A31A6AC9E9DA /* Products */,
 			);
 			sourceTree = "<group>";
@@ -229,6 +241,7 @@
 			buildConfigurationList = CF155AEA52373DE160837B33 /* Build configuration list for PBXNativeTarget "Aria" */;
 			buildPhases = (
 				E2B3D21FB25021625C927281 /* Sources */,
+				A6436909E1ADA5F08F2B6553 /* Resources */,
 			);
 			buildRules = (
 			);
@@ -277,6 +290,17 @@
 			);
 		};
 /* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A6436909E1ADA5F08F2B6553 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				730266DAF59351214726BCE1 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		892EDAEE05206DD688D58B4C /* Sources */ = {

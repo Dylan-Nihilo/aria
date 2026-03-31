@@ -1,5 +1,9 @@
 import SwiftUI
 
+// MARK: - Immersive Chat View (safeAreaInset header)
+
+// MARK: - Main Screen
+
 struct ConversationScreen: View {
     @EnvironmentObject private var appModel: AriaAppModel
     @State private var selectedAnnotationTokenID: String?
@@ -7,22 +11,25 @@ struct ConversationScreen: View {
 
     var body: some View {
         GeometryReader { proxy in
-            ZStack(alignment: .top) {
-                // Main content
-                switch appModel.displayMode {
-                case .idle:
-                    idleStage(proxy: proxy)
-                default:
-                    chatStage(proxy: proxy)
+            ZStack {
+                // Idle: full-screen portrait hero
+                if !appModel.displayMode.isConversation {
+                    IdleHeroView(proxy: proxy, status: appModel.status)
+                        .transition(.opacity)
                 }
 
-                // Floating header
-                header
-                    .padding(.horizontal, 24)
-                    .padding(.top, 16)
-                    .opacity(appModel.isImmersiveConversation ? 0.48 : 1.0)
+                // Chat: separate immersive view
+                if appModel.displayMode.isConversation {
+                    ImmersiveChatView(
+                        proxy: proxy,
+                        appModel: appModel,
+                        selectedAnnotationTokenID: $selectedAnnotationTokenID,
+                        onAnnotationTap: presentAnnotation
+                    )
+                    .transition(.move(edge: .bottom).combined(with: .opacity))
+                }
             }
-            .animation(.easeInOut(duration: 0.32), value: appModel.displayMode)
+            .animation(.spring(response: 0.5, dampingFraction: 0.88), value: appModel.displayMode.isConversation)
             .onChange(of: appModel.displayMode) { _, _ in
                 clearAnnotation()
             }
@@ -32,9 +39,88 @@ struct ConversationScreen: View {
         }
     }
 
-    // MARK: - Header
+    // MARK: - Annotation
 
-    private var header: some View {
+    private func presentAnnotation(_ token: RenderableToken) {
+        guard token.style == .annotatable else { return }
+
+        annotationDismissTask?.cancel()
+
+        withAnimation(.easeOut(duration: 0.18)) {
+            selectedAnnotationTokenID = token.id
+        }
+
+        annotationDismissTask = Task {
+            try? await Task.sleep(for: .milliseconds(1800))
+            if Task.isCancelled { return }
+
+            await MainActor.run {
+                if selectedAnnotationTokenID == token.id {
+                    withAnimation(.easeInOut(duration: 0.18)) {
+                        selectedAnnotationTokenID = nil
+                    }
+                }
+            }
+        }
+    }
+
+    private func clearAnnotation() {
+        annotationDismissTask?.cancel()
+        annotationDismissTask = nil
+        guard selectedAnnotationTokenID != nil else { return }
+
+        withAnimation(.easeInOut(duration: 0.18)) {
+            selectedAnnotationTokenID = nil
+        }
+    }
+}
+
+// MARK: - Idle Hero View
+
+private struct IdleHeroView: View {
+    let proxy: GeometryProxy
+    let status: AriaStatus
+
+    var body: some View {
+        VStack(spacing: 0) {
+            // Header
+            IdleHeader()
+                .padding(.horizontal, 24)
+                .padding(.top, 16)
+
+            Spacer(minLength: max(proxy.size.height * 0.04, 16))
+
+            // Portrait
+            PortraitCluster(
+                status: status,
+                diameter: min(proxy.size.width * 0.78, 324),
+                particleWidth: min(proxy.size.width * 0.7, 258),
+                particleHeight: min(proxy.size.width * 0.78, 290),
+                opacity: 1.0
+            )
+
+            Spacer().frame(height: 24)
+
+            Text("ARIA")
+                .font(.system(size: 21, weight: .semibold))
+                .tracking(8)
+                .foregroundStyle(AriaTheme.ink)
+
+            Spacer().frame(height: 16)
+
+            StatusPill(status: status)
+
+            Spacer(minLength: 0)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .padding(.bottom, 126)
+    }
+}
+
+private struct IdleHeader: View {
+    @EnvironmentObject private var appModel: AriaAppModel
+
+    var body: some View {
         HStack(alignment: .top) {
             VStack(alignment: .leading, spacing: 8) {
                 TimelineView(.periodic(from: .now, by: 60)) { context in
@@ -65,42 +151,23 @@ struct ConversationScreen: View {
             .background(.ultraThinMaterial, in: Capsule())
         }
     }
+}
 
-    // MARK: - Idle Stage
+// MARK: - Immersive Chat View
 
-    private func idleStage(proxy: GeometryProxy) -> some View {
-        VStack(spacing: 22) {
-            Spacer(minLength: max(proxy.size.height * 0.08, 28))
+private struct ImmersiveChatView: View {
+    let proxy: GeometryProxy
+    @ObservedObject var appModel: AriaAppModel
+    @Binding var selectedAnnotationTokenID: String?
+    let onAnnotationTap: (RenderableToken) -> Void
 
-            portraitCluster(
-                diameter: min(proxy.size.width * 0.78, 324),
-                particleWidth: min(proxy.size.width * 0.7, 258),
-                particleHeight: min(proxy.size.width * 0.78, 290),
-                opacity: 1.0
-            )
-
-            Text("ARIA")
-                .font(.system(size: 21, weight: .semibold))
-                .tracking(8)
-                .foregroundStyle(AriaTheme.ink)
-
-            statusPill
-
-            Spacer(minLength: 0)
-        }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .padding(.horizontal, 24)
-        .padding(.bottom, 126)
-    }
-
-    // MARK: - Chat Stage
-
-    private func chatStage(proxy: GeometryProxy) -> some View {
+    var body: some View {
         ScrollViewReader { scrollProxy in
             ScrollView(showsIndicators: false) {
                 LazyVStack(spacing: 0) {
-                    // Portrait header
-                    chatPortraitHeader(proxy: proxy)
+                    // Status pill at top of chat
+                    StatusPill(status: appModel.status)
+                        .padding(.bottom, 20)
 
                     // Messages
                     ForEach(appModel.allChatMessages) { message in
@@ -108,18 +175,42 @@ struct ConversationScreen: View {
                             message: message,
                             maxWidth: proxy.size.width,
                             selectedAnnotationTokenID: $selectedAnnotationTokenID,
-                            onAnnotationTap: presentAnnotation
+                            onAnnotationTap: onAnnotationTap
                         )
                         .id(message.id)
-                        .transition(
-                            .asymmetric(
-                                insertion: .opacity.combined(with: .move(edge: .bottom)),
-                                removal: .opacity
-                            )
-                        )
                     }
+
+                    // Scroll anchor
+                    Color.clear
+                        .frame(height: 1)
+                        .id("chat-bottom")
                 }
-                .padding(.bottom, 140)
+                .padding(.bottom, 130)
+            }
+            .safeAreaInset(edge: .top, spacing: 0) {
+                VStack(spacing: 0) {
+                    ChatHeader(isConnected: appModel.isConnected)
+                        .padding(.horizontal, 20)
+                        .padding(.vertical, 10)
+                        .background(.ultraThinMaterial, in: Capsule())
+                        .overlay {
+                            Capsule()
+                                .strokeBorder(.white.opacity(0.25), lineWidth: 0.5)
+                        }
+                        .shadow(color: .black.opacity(0.06), radius: 16, x: 0, y: 8)
+                        .padding(.horizontal, 24)
+                        .padding(.top, 4)
+                        .padding(.bottom, 4)
+
+                    // Fade-out gradient so content doesn't hard-cut under the pill
+                    LinearGradient(
+                        colors: [Color(red: 0.97, green: 0.98, blue: 1.0), .clear],
+                        startPoint: .top,
+                        endPoint: .bottom
+                    )
+                    .frame(height: 16)
+                    .allowsHitTesting(false)
+                }
             }
             .onChange(of: appModel.allChatMessages.count) { _, _ in
                 scrollToBottom(scrollProxy)
@@ -137,141 +228,105 @@ struct ConversationScreen: View {
     }
 
     private func scrollToBottom(_ proxy: ScrollViewProxy, animated: Bool = true) {
-        guard let lastID = appModel.allChatMessages.last?.id else { return }
-
         if animated {
             withAnimation(.easeOut(duration: 0.28)) {
-                proxy.scrollTo(lastID, anchor: .bottom)
+                proxy.scrollTo("chat-bottom", anchor: .bottom)
             }
         } else {
-            proxy.scrollTo(lastID, anchor: .bottom)
+            proxy.scrollTo("chat-bottom", anchor: .bottom)
         }
     }
+}
 
-    private func chatPortraitHeader(proxy: GeometryProxy) -> some View {
-        VStack(spacing: 14) {
-            portraitCluster(
-                diameter: min(proxy.size.width * 0.36, 148),
-                particleWidth: min(proxy.size.width * 0.3, 118),
-                particleHeight: min(proxy.size.width * 0.34, 136),
-                opacity: 0.6
-            )
+private struct ChatHeader: View {
+    let isConnected: Bool
 
-            statusPill
+    var body: some View {
+        HStack(spacing: 10) {
+            // Avatar
+            Image("AriaAvatar")
+                .resizable()
+                .scaledToFill()
+                .frame(width: 28, height: 28)
+                .clipShape(Circle())
+                .overlay {
+                    Circle()
+                        .strokeBorder(.white.opacity(0.3), lineWidth: 0.5)
+                }
 
-            // Thin separator
-            Rectangle()
-                .fill(AriaTheme.hairline)
-                .frame(height: 0.5)
-                .padding(.horizontal, 40)
+            Text("ARIA")
+                .font(.system(size: 14, weight: .semibold))
+                .tracking(3)
+                .foregroundStyle(AriaTheme.ink)
+
+            Spacer()
+
+            // Connection indicator — minimal dot only
+            Circle()
+                .fill(isConnected ? AriaTheme.green : AriaTheme.red)
+                .frame(width: 7, height: 7)
         }
-        .padding(.top, 88)
-        .padding(.bottom, 24)
     }
+}
 
-    // MARK: - Shared Components
+// MARK: - Shared Components
 
-    private func portraitCluster(
-        diameter: CGFloat,
-        particleWidth: CGFloat,
-        particleHeight: CGFloat,
-        opacity: Double
-    ) -> some View {
+private struct PortraitCluster: View {
+    let status: AriaStatus
+    let diameter: CGFloat
+    let particleWidth: CGFloat
+    let particleHeight: CGFloat
+    let opacity: Double
+
+    var body: some View {
         ZStack {
             Circle()
                 .fill(AriaTheme.ambientWash)
                 .frame(width: diameter, height: diameter)
                 .blur(radius: 10)
 
-            ParticlePortraitView(status: appModel.status)
+            ParticlePortraitView(status: status)
                 .frame(width: particleWidth, height: particleHeight)
                 .opacity(opacity)
         }
         .frame(maxWidth: .infinity)
     }
+}
 
-    private var statusPill: some View {
+private struct StatusPill: View {
+    let status: AriaStatus
+
+    var body: some View {
         HStack(spacing: 8) {
-            Image(systemName: statusGlyph)
+            Image(systemName: glyph)
                 .font(.system(size: 11, weight: .semibold))
-                .foregroundStyle(statusTint)
+                .foregroundStyle(tint)
 
-            Text(appModel.status.title.uppercased())
+            Text(status.title.uppercased())
                 .font(.system(size: 11, weight: .semibold))
                 .tracking(2.6)
-                .foregroundStyle(statusTint)
+                .foregroundStyle(tint)
         }
         .padding(.horizontal, 14)
         .padding(.vertical, 9)
-        .background(statusTint.opacity(0.08), in: Capsule())
+        .background(tint.opacity(0.08), in: Capsule())
     }
 
-    private var statusGlyph: String {
-        switch appModel.status {
-        case .idle:
-            return "mic"
-        case .listening:
-            return "waveform"
-        case .thinking:
-            return "sparkles"
-        case .speaking:
-            return "speaker.wave.2"
+    private var glyph: String {
+        switch status {
+        case .idle: "mic"
+        case .listening: "waveform"
+        case .thinking: "sparkles"
+        case .speaking: "speaker.wave.2"
         }
     }
 
-    private var statusTint: Color {
-        switch appModel.status {
-        case .idle:
-            return AriaTheme.slate
-        case .listening:
-            return AriaTheme.blue
-        case .thinking:
-            return AriaTheme.purple
-        case .speaking:
-            return AriaTheme.green
-        }
-    }
-
-    // MARK: - Annotation
-
-    private func presentAnnotation(_ token: RenderableToken) {
-        guard token.style == .annotatable else {
-            return
-        }
-
-        annotationDismissTask?.cancel()
-
-        withAnimation(.easeOut(duration: 0.18)) {
-            selectedAnnotationTokenID = token.id
-        }
-
-        annotationDismissTask = Task {
-            try? await Task.sleep(for: .milliseconds(1800))
-
-            if Task.isCancelled {
-                return
-            }
-
-            await MainActor.run {
-                if selectedAnnotationTokenID == token.id {
-                    withAnimation(.easeInOut(duration: 0.18)) {
-                        selectedAnnotationTokenID = nil
-                    }
-                }
-            }
-        }
-    }
-
-    private func clearAnnotation() {
-        annotationDismissTask?.cancel()
-        annotationDismissTask = nil
-
-        guard selectedAnnotationTokenID != nil else {
-            return
-        }
-
-        withAnimation(.easeInOut(duration: 0.18)) {
-            selectedAnnotationTokenID = nil
+    private var tint: Color {
+        switch status {
+        case .idle: AriaTheme.slate
+        case .listening: AriaTheme.blue
+        case .thinking: AriaTheme.purple
+        case .speaking: AriaTheme.green
         }
     }
 }
@@ -310,8 +365,6 @@ private struct ChatMessageRow: View {
         }
     }
 
-    // MARK: User message — right-aligned, accent bar
-
     private var userContent: some View {
         HStack(alignment: .top, spacing: 12) {
             FlowLayout(spacing: 5, lineSpacing: 8) {
@@ -321,15 +374,12 @@ private struct ChatMessageRow: View {
             }
             .frame(maxWidth: .infinity, alignment: .trailing)
 
-            // Accent bar
             RoundedRectangle(cornerRadius: 1.5)
                 .fill(AriaTheme.blue.opacity(0.5))
                 .frame(width: 2.5)
                 .frame(minHeight: 20)
         }
     }
-
-    // MARK: Assistant message — left-aligned, larger text
 
     private var assistantContent: some View {
         FlowLayout(spacing: 6, lineSpacing: 12) {

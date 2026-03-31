@@ -141,6 +141,13 @@ final class AriaAppModel: ObservableObject {
             activeVocabulary = turn.response.newVocabulary
             try await reveal(turn.response.reply, into: \.displayedReply, pace: .milliseconds(58))
 
+            // Clear live state BEFORE freezing into history to prevent
+            // duplicate messages in allChatMessages (settled + live)
+            displayedUserTranscript = ""
+            displayedReply = ""
+            activeCorrections = []
+            activeVocabulary = []
+
             // Freeze current turn into settled history
             recentTurns.append(turn)
             activeTurn = turn
@@ -153,12 +160,8 @@ final class AriaAppModel: ObservableObject {
 
             rebuildDerivedState()
 
-            // Clear live state and settle
+            // Brief settle pause for smooth transition
             try await Task.sleep(for: .milliseconds(180))
-            displayedUserTranscript = ""
-            displayedReply = ""
-            activeCorrections = []
-            activeVocabulary = []
             status = .idle
             withAnimation(.easeInOut(duration: 0.34)) {
                 displayMode = .conversation(.settled)
