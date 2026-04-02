@@ -44,7 +44,7 @@ private struct RootNavigationBar: View {
     @EnvironmentObject private var appModel: AriaAppModel
 
     var body: some View {
-        let isImmersive = appModel.selectedSection == .conversation && appModel.isImmersiveConversation
+        let isImmersive = appModel.selectedSection == .conversation && appModel.isActiveSession
 
         HStack(spacing: 14) {
             NavigationGlyphButton(
@@ -116,6 +116,8 @@ private struct RootNavigationBar: View {
             return "ellipsis"
         case .speaking:
             return "speaker.wave.2.fill"
+        case .wrappingUp:
+            return "hand.wave.fill"
         }
     }
 }

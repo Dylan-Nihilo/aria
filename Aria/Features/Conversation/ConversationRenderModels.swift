@@ -1,32 +1,35 @@
 import Foundation
 
-enum ConversationPhase: String, Hashable, Sendable {
+// MARK: - Session State
+
+enum SessionPhase: String, Hashable, Sendable {
+    case aiOpening
     case listening
     case thinking
     case speaking
-    case settled
+    case wrapUp
 }
 
-enum ConversationDisplayMode: Hashable, Sendable {
+enum SessionDisplayMode: Hashable, Sendable {
     case idle
-    case conversation(ConversationPhase)
+    case active(SessionPhase)
 
-    var isConversation: Bool {
-        if case .conversation = self {
+    var isActive: Bool {
+        if case .active = self {
             return true
         }
-
         return false
     }
 
-    var phase: ConversationPhase? {
-        if case .conversation(let phase) = self {
-            return phase
+    var phase: SessionPhase? {
+        if case .active(let p) = self {
+            return p
         }
-
         return nil
     }
 }
+
+// MARK: - Render Types
 
 enum ConversationSpeaker: String, Hashable, Sendable {
     case assistant
@@ -59,6 +62,8 @@ struct RenderableMessage: Identifiable, Hashable, Sendable {
     let tokens: [RenderableToken]
 }
 
+// MARK: - Render Mapper
+
 enum ConversationRenderMapper {
 
     // MARK: - Settled turn (history)
@@ -86,42 +91,79 @@ enum ConversationRenderMapper {
         return [userMsg, assistantMsg].compactMap { $0 }
     }
 
+    static func settledAssistantMessage(
+        messageID: String,
+        text: String,
+        vocabulary: [VocabularyEntry] = []
+    ) -> RenderableMessage? {
+        makeAssistantMessage(
+            messageID: messageID,
+            text: text,
+            presentation: .settled,
+            vocabulary: vocabulary
+        )
+    }
+
     // MARK: - Live turn (currently streaming)
 
     static func liveMessages(
         turnIndex: Int,
-        mode: ConversationDisplayMode,
+        mode: SessionDisplayMode,
         userTranscript: String,
         reply: String,
         corrections: [EnglishCorrection],
         vocabulary: [VocabularyEntry]
     ) -> [RenderableMessage] {
-        guard case .conversation(let phase) = mode else {
+        guard case .active(let phase) = mode else {
             return []
         }
 
         let prefix = "live-\(turnIndex)"
 
-        let userMessage = makeUserMessage(
-            messageID: "\(prefix)-user",
-            text: userTranscript,
-            presentation: phase == .listening ? .live : .settled,
-            corrections: Array(corrections.prefix(2))
-        )
-
-        let assistantMessage = makeAssistantMessage(
-            messageID: "\(prefix)-assistant",
-            text: reply,
-            presentation: phase == .speaking ? .live : .settled,
-            vocabulary: Array(vocabulary.prefix(2))
-        )
-
-        // Chronological: user first, then assistant
         switch phase {
+        case .aiOpening:
+            // AI speaks first — no user message yet
+            let assistantMessage = makeAssistantMessage(
+                messageID: "\(prefix)-assistant",
+                text: reply,
+                presentation: .live,
+                vocabulary: []
+            )
+            return [assistantMessage].compactMap { $0 }
+
         case .listening, .thinking:
+            let userMessage = makeUserMessage(
+                messageID: "\(prefix)-user",
+                text: userTranscript,
+                presentation: phase == .listening ? .live : .settled,
+                corrections: Array(corrections.prefix(2))
+            )
             return [userMessage].compactMap { $0 }
-        case .speaking, .settled:
+
+        case .speaking:
+            let userMessage = makeUserMessage(
+                messageID: "\(prefix)-user",
+                text: userTranscript,
+                presentation: .settled,
+                corrections: Array(corrections.prefix(2))
+            )
+            let assistantMessage = makeAssistantMessage(
+                messageID: "\(prefix)-assistant",
+                text: reply,
+                presentation: .live,
+                vocabulary: Array(vocabulary.prefix(2))
+            )
             return [userMessage, assistantMessage].compactMap { $0 }
+
+        case .wrapUp:
+            // Show summary as assistant message
+            let assistantMessage = makeAssistantMessage(
+                messageID: "\(prefix)-wrapup",
+                text: reply,
+                presentation: .settled,
+                vocabulary: []
+            )
+            return [assistantMessage].compactMap { $0 }
         }
     }
 

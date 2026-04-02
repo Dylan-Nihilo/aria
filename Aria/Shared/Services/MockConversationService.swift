@@ -15,6 +15,61 @@ struct MockConversationService: ConversationService, Sendable {
         return seededTurns[safeIndex]
     }
 
+    func fetchDailyTopics() async throws -> [ConversationTopic] {
+        try await Task.sleep(for: .milliseconds(280))
+        return [
+            ConversationTopic(
+                emoji: "☀️",
+                titleEN: "Morning Routines",
+                titleZH: "晨间习惯",
+                promptHint: "Talk about how you begin the day, even on rushed mornings.",
+                systemContext: "Guide the learner through daily habit vocabulary, sequencing language, and gentle tense corrections.",
+                difficulty: .beginner
+            ),
+            ConversationTopic(
+                emoji: "🎒",
+                titleEN: "Weekend Plans",
+                titleZH: "周末安排",
+                promptHint: "Describe a relaxed plan, a social outing, or something spontaneous.",
+                systemContext: "Focus on future plans, invitations, and natural conversational follow-up questions.",
+                difficulty: .intermediate
+            ),
+            ConversationTopic(
+                emoji: "🍳",
+                titleEN: "Food and Cooking",
+                titleZH: "食物与烹饪",
+                promptHint: "Share a favorite dish, a recipe, or a kitchen disaster worth retelling.",
+                systemContext: "Encourage sensory detail, preference language, and practical cooking vocabulary.",
+                difficulty: .beginner
+            ),
+            ConversationTopic(
+                emoji: "✈️",
+                titleEN: "Travel Dreams",
+                titleZH: "旅行梦想",
+                promptHint: "Talk about a place you want to visit and the feeling you're chasing there.",
+                systemContext: "Push descriptive language, imagination, and reflective speaking about future travel.",
+                difficulty: .advanced
+            )
+        ]
+    }
+
+    func openingLine(for topic: ConversationTopic) async throws -> String {
+        try await Task.sleep(for: .milliseconds(220))
+
+        switch topic.titleEN {
+        case "Morning Routines":
+            return "Let's start with your morning rhythm. What is the first small thing that tells you the day has truly begun?"
+        case "Weekend Plans":
+            return "Weekend plans usually reveal what people are really craving. What kind of weekend would feel ideal to you right now?"
+        case "Food and Cooking":
+            return "Food always gives us rich language to work with. Tell me about a dish you could describe with confidence and appetite."
+        case "Travel Dreams":
+            return "Travel dreams say a lot about who we are becoming. Which place keeps returning to your mind, and why does it stay there?"
+        default:
+            return "Pick any angle you like, and we'll turn it into a natural conversation."
+        }
+    }
+
     private static func makeSeedTurns(reviewScheduler: ReviewScheduler) -> [ConversationTurn] {
         let calendar = Calendar.current
         let now = Date.now

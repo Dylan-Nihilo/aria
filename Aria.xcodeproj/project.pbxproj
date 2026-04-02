@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		04A1B2C3D4E5F60718293A4B /* LiveConversationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04A1B2C3D4E5F60718293A4C /* LiveConversationService.swift */; };
 		06E7CE19374A252410C291B3 /* AriaApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D849B1EDE88BBACF4C9258B /* AriaApp.swift */; };
 		14BB003E41AE8E8D2FCA13B3 /* CorrectionFlowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A32489BE844472664622C697 /* CorrectionFlowView.swift */; };
 		267925DA5BFE058E0D10C9E3 /* AriaTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD7958285A7E3339B79AE286 /* AriaTheme.swift */; };
@@ -26,6 +27,7 @@
 		C2A526EF5638E6A45BC1E09A /* ParticlePortraitView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94FD4EFA260A65C45A4F2695 /* ParticlePortraitView.swift */; };
 		CA975B4E3FF9C8E449D02CD5 /* ConversationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1147441682C3E2AA858E45A8 /* ConversationService.swift */; };
 		CAEC5A11C72E2BDC76E8ACAB /* EnglishCorrection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FC50BC801ED555EF3CFFD87 /* EnglishCorrection.swift */; };
+		CE74B262334441E5AB0A0886 /* ConversationTopic.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7132F19253832BCCD84A306C /* ConversationTopic.swift */; };
 		DCDF90AC9FB07C6529D91059 /* MemoryArchiveScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF0C1D3943B5880C3E995E98 /* MemoryArchiveScreen.swift */; };
 		EB0EEFCAAC3C5F555D78C15C /* ReviewSchedulerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FD64860DE27E55D8A745837 /* ReviewSchedulerTests.swift */; };
 		EEA7BE67FF2A278B34ABFF92 /* VocabularyEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE876476D62802303BFFDDA6 /* VocabularyEntry.swift */; };
@@ -52,6 +54,8 @@
 		4A9947B0677885CEFC6B1A99 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		65A9300ECADC57F2AAE6051C /* AriaAppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AriaAppModel.swift; sourceTree = "<group>"; };
 		6D849B1EDE88BBACF4C9258B /* AriaApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AriaApp.swift; sourceTree = "<group>"; };
+		7132F19253832BCCD84A306C /* ConversationTopic.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConversationTopic.swift; sourceTree = "<group>"; };
+		04A1B2C3D4E5F60718293A4C /* LiveConversationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveConversationService.swift; sourceTree = "<group>"; };
 		7924ECE22CDA9ABCF30D986D /* MockConversationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockConversationService.swift; sourceTree = "<group>"; };
 		94FD4EFA260A65C45A4F2695 /* ParticlePortraitView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ParticlePortraitView.swift; sourceTree = "<group>"; };
 		9CDBDEE37C7A98EB3ADD86AE /* Aria.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Aria.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -144,6 +148,7 @@
 				FD5BC654867BD004DB3F5878 /* AppSection.swift */,
 				D84449904A4A34274CF717AA /* AriaStatus.swift */,
 				C6B52F4A36C2CA2F6C19A70A /* ChatResponse.swift */,
+				7132F19253832BCCD84A306C /* ConversationTopic.swift */,
 				0FC50BC801ED555EF3CFFD87 /* EnglishCorrection.swift */,
 				21512BD8CC950CD71F65D227 /* LearningJournalStats.swift */,
 				4386F3CDB9044B5A26049BA2 /* MemoryFact.swift */,
@@ -201,6 +206,7 @@
 			isa = PBXGroup;
 			children = (
 				1147441682C3E2AA858E45A8 /* ConversationService.swift */,
+				04A1B2C3D4E5F60718293A4C /* LiveConversationService.swift */,
 				7924ECE22CDA9ABCF30D986D /* MockConversationService.swift */,
 				BFD2F400F8AA1AEF61C024B9 /* ReviewScheduler.swift */,
 			);
@@ -325,9 +331,11 @@
 				8FE390A214BBF38B0E82F3F6 /* ConversationRenderModels.swift in Sources */,
 				3148FEC362D79E22E57319D7 /* ConversationScreen.swift in Sources */,
 				CA975B4E3FF9C8E449D02CD5 /* ConversationService.swift in Sources */,
+				CE74B262334441E5AB0A0886 /* ConversationTopic.swift in Sources */,
 				14BB003E41AE8E8D2FCA13B3 /* CorrectionFlowView.swift in Sources */,
 				CAEC5A11C72E2BDC76E8ACAB /* EnglishCorrection.swift in Sources */,
 				67FD2D87F6F9B54F9D7720C6 /* LearningJournalScreen.swift in Sources */,
+				04A1B2C3D4E5F60718293A4B /* LiveConversationService.swift in Sources */,
 				277C64278697BC591F3B670E /* LearningJournalStats.swift in Sources */,
 				DCDF90AC9FB07C6529D91059 /* MemoryArchiveScreen.swift in Sources */,
 				45E9A65E8F2352FB297747B3 /* MemoryFact.swift in Sources */,

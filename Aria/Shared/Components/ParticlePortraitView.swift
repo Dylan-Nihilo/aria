@@ -56,6 +56,8 @@ private struct Particle {
             driftMultiplier = 1.6
         case .thinking:
             driftMultiplier = 2.15
+        case .wrappingUp:
+            driftMultiplier = 1.18
         }
 
         let driftX = sin(time * speed + phase) * amplitude * driftMultiplier
@@ -83,6 +85,8 @@ private struct Particle {
             return min(0.42, baseOpacity + 0.05)
         case .thinking:
             return min(0.48, baseOpacity + 0.08)
+        case .wrappingUp:
+            return min(0.38, baseOpacity + 0.03)
         }
     }
 }

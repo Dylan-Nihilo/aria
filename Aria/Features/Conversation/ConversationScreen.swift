@@ -12,14 +12,12 @@ struct ConversationScreen: View {
     var body: some View {
         GeometryReader { proxy in
             ZStack {
-                // Idle: full-screen portrait hero
-                if !appModel.displayMode.isConversation {
+                if !appModel.displayMode.isActive {
                     IdleHeroView(proxy: proxy, status: appModel.status)
                         .transition(.opacity)
                 }
 
-                // Chat: separate immersive view
-                if appModel.displayMode.isConversation {
+                if appModel.displayMode.isActive {
                     ImmersiveChatView(
                         proxy: proxy,
                         appModel: appModel,
@@ -29,7 +27,7 @@ struct ConversationScreen: View {
                     .transition(.move(edge: .bottom).combined(with: .opacity))
                 }
             }
-            .animation(.spring(response: 0.5, dampingFraction: 0.88), value: appModel.displayMode.isConversation)
+            .animation(.spring(response: 0.5, dampingFraction: 0.88), value: appModel.displayMode.isActive)
             .onChange(of: appModel.displayMode) { _, _ in
                 clearAnnotation()
             }
@@ -78,42 +76,118 @@ struct ConversationScreen: View {
 // MARK: - Idle Hero View
 
 private struct IdleHeroView: View {
+    @EnvironmentObject private var appModel: AriaAppModel
     let proxy: GeometryProxy
     let status: AriaStatus
 
+    private var hasTopics: Bool { !appModel.dailyTopics.isEmpty }
+
     var body: some View {
         VStack(spacing: 0) {
-            // Header
+            // Header — always visible, tighter top when topics shown
             IdleHeader()
                 .padding(.horizontal, 24)
-                .padding(.top, 16)
+                .padding(.top, hasTopics ? 8 : 16)
 
-            Spacer(minLength: max(proxy.size.height * 0.04, 16))
+            Spacer(minLength: hasTopics ? 4 : max(proxy.size.height * 0.04, 16))
 
-            // Portrait
+            // Portrait — slightly smaller when topics need space
             PortraitCluster(
                 status: status,
-                diameter: min(proxy.size.width * 0.78, 324),
-                particleWidth: min(proxy.size.width * 0.7, 258),
-                particleHeight: min(proxy.size.width * 0.78, 290),
+                diameter: min(proxy.size.width * (hasTopics ? 0.6 : 0.78), hasTopics ? 244 : 324),
+                particleWidth: min(proxy.size.width * (hasTopics ? 0.54 : 0.7), hasTopics ? 208 : 258),
+                particleHeight: min(proxy.size.width * (hasTopics ? 0.6 : 0.78), hasTopics ? 232 : 290),
                 opacity: 1.0
             )
 
-            Spacer().frame(height: 24)
+            Spacer().frame(height: hasTopics ? 14 : 24)
 
             Text("ARIA")
                 .font(.system(size: 21, weight: .semibold))
                 .tracking(8)
                 .foregroundStyle(AriaTheme.ink)
 
-            Spacer().frame(height: 16)
+            Spacer().frame(height: hasTopics ? 8 : 16)
 
             StatusPill(status: status)
 
-            Spacer(minLength: 0)
+            Spacer(minLength: hasTopics ? 14 : 0)
+
+            // Topic chips
+            if hasTopics {
+                TopicList(topics: appModel.dailyTopics) { topic in
+                    appModel.selectTopic(topic)
+                }
+                .padding(.horizontal, 28)
+            } else {
+                Spacer(minLength: 0)
+            }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .padding(.bottom, 126)
+        .animation(.spring(response: 0.5, dampingFraction: 0.86), value: hasTopics)
+    }
+}
+
+// MARK: - Topic List
+
+private struct TopicList: View {
+    let topics: [ConversationTopic]
+    let onSelect: (ConversationTopic) -> Void
+    @State private var appeared = false
+
+    var body: some View {
+        VStack(spacing: 10) {
+            ForEach(Array(topics.prefix(4).enumerated()), id: \.element.id) { index, topic in
+                TopicChip(topic: topic) {
+                    onSelect(topic)
+                }
+                .offset(y: appeared ? 0 : 24)
+                .opacity(appeared ? 1 : 0)
+                .animation(
+                    .spring(response: 0.4, dampingFraction: 0.82).delay(Double(index) * 0.06),
+                    value: appeared
+                )
+            }
+        }
+        .onAppear { appeared = true }
+    }
+}
+
+private struct TopicChip: View {
+    let topic: ConversationTopic
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            HStack(spacing: 10) {
+                Text(topic.emoji)
+                    .font(.system(size: 20))
+
+                Text(topic.titleEN)
+                    .font(.system(size: 14, weight: .medium))
+                    .foregroundStyle(AriaTheme.ink)
+
+                Text(topic.titleZH)
+                    .font(.system(size: 12))
+                    .foregroundStyle(AriaTheme.mist)
+
+                Spacer(minLength: 0)
+
+                Image(systemName: "chevron.right")
+                    .font(.system(size: 10, weight: .semibold))
+                    .foregroundStyle(AriaTheme.slate.opacity(0.4))
+            }
+            .padding(.horizontal, 16)
+            .padding(.vertical, 12)
+            .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+            .overlay {
+                RoundedRectangle(cornerRadius: 16, style: .continuous)
+                    .strokeBorder(.white.opacity(0.18), lineWidth: 0.5)
+            }
+            .shadow(color: .black.opacity(0.03), radius: 10, x: 0, y: 4)
+        }
+        .buttonStyle(.plain)
     }
 }
 
@@ -189,20 +263,21 @@ private struct ImmersiveChatView: View {
             }
             .safeAreaInset(edge: .top, spacing: 0) {
                 VStack(spacing: 0) {
-                    ChatHeader(isConnected: appModel.isConnected)
-                        .padding(.horizontal, 20)
-                        .padding(.vertical, 10)
-                        .background(.ultraThinMaterial, in: Capsule())
-                        .overlay {
-                            Capsule()
-                                .strokeBorder(.white.opacity(0.25), lineWidth: 0.5)
-                        }
-                        .shadow(color: .black.opacity(0.06), radius: 16, x: 0, y: 8)
-                        .padding(.horizontal, 24)
-                        .padding(.top, 4)
-                        .padding(.bottom, 4)
+                    ChatHeader(isConnected: appModel.isConnected) {
+                        appModel.endSession()
+                    }
+                    .padding(.horizontal, 20)
+                    .padding(.vertical, 10)
+                    .background(.ultraThinMaterial, in: Capsule())
+                    .overlay {
+                        Capsule()
+                            .strokeBorder(.white.opacity(0.25), lineWidth: 0.5)
+                    }
+                    .shadow(color: .black.opacity(0.06), radius: 16, x: 0, y: 8)
+                    .padding(.horizontal, 24)
+                    .padding(.top, 4)
+                    .padding(.bottom, 4)
 
-                    // Fade-out gradient so content doesn't hard-cut under the pill
                     LinearGradient(
                         colors: [Color(red: 0.97, green: 0.98, blue: 1.0), .clear],
                         startPoint: .top,
@@ -240,9 +315,20 @@ private struct ImmersiveChatView: View {
 
 private struct ChatHeader: View {
     let isConnected: Bool
+    var onDismiss: (() -> Void)? = nil
 
     var body: some View {
         HStack(spacing: 10) {
+            // Back chevron — tap to return to home
+            if let onDismiss {
+                Button(action: onDismiss) {
+                    Image(systemName: "chevron.left")
+                        .font(.system(size: 13, weight: .semibold))
+                        .foregroundStyle(AriaTheme.slate)
+                }
+                .buttonStyle(.plain)
+            }
+
             // Avatar
             Image("AriaAvatar")
                 .resizable()
@@ -318,6 +404,7 @@ private struct StatusPill: View {
         case .listening: "waveform"
         case .thinking: "sparkles"
         case .speaking: "speaker.wave.2"
+        case .wrappingUp: "hand.wave"
         }
     }
 
@@ -327,6 +414,7 @@ private struct StatusPill: View {
         case .listening: AriaTheme.blue
         case .thinking: AriaTheme.purple
         case .speaking: AriaTheme.green
+        case .wrappingUp: AriaTheme.orange
         }
     }
 }
